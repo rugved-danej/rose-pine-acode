@@ -1,7 +1,7 @@
 {
   "id": "dev.rugved.rosepine.theme",
   "name": "Rosé Pine Theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Rugved",
     "github": "rugved-danej",
@@ -9,7 +9,7 @@
   },
   "license": "MIT",
   "repo": "https://github.com/rugved-danej/rose-pine-acode",
-  "minVersionCode": 963,
+  "minVersionCode": 967,
   "price": 0,
   "keywords": [
     "theme",
@@ -18,5 +18,8 @@
     "dark",
     "colors"
   ],
-  "main": "dist/main.js"
+  "main": "dist/main.js",
+  "icon": "icon.png",
+  "readme": "readme.md",
+  "changelogs": "changelogs.md"
 }

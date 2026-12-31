@@ -1,6 +1,6 @@
 {
   "name": "dev.rugved.rosepine.theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Rosé Pine Theme for Acode",
   "author": {
     "name": "Rugved",
@@ -11,16 +11,18 @@
     "type": "git",
     "url": "https://github.com/rugved-danej/rose-pine-acode.git"
   },
-  "acodez": {
-    "obfuscate": false
-  },
   "scripts": {
-    "build": "acodez build",
-    "dev": "acodez dev"
+    "build": "acodify build",
+    "dev": "acodify dev",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "test": "node ./node_modules/esbuild/bin/esbuild tests/unit.test.ts --bundle --platform=node --format=esm --loader:.scss=empty --outfile=dist/unit.test.mjs && node --test dist/unit.test.mjs",
+    "check": "acodify check",
+    "scan": "acodify scan"
   },
   "devDependencies": {
+    "@rose-pine/palette": "^2.0.1",
     "acode-plugin-types": "^1.12.9",
-    "typescript": "^5.9.3",
-    "@rose-pine/palette": "^2.0.1"
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
   }
 }

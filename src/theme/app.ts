@@ -1,12 +1,19 @@
-const themes = window.acode.require("themes");
-const ThemeBuilder = window.acode.require("themeBuilder");
+import type { RosePinePalette } from "../types/palette";
 
-export function registerAppTheme(name: string, type: "dark" | "light", themeId: string, p: any) {
+const themes = window.acode.require("themes");
+const ThemeBuilder = window.acode.require("themebuilder");
+
+const registeredAppThemeIds: string[] = [];
+
+export function registerAppTheme(
+  name: string,
+  type: "dark" | "light",
+  themeId: string,
+  p: RosePinePalette,
+) {
   const appTheme = new ThemeBuilder(name, type, "free");
 
   appTheme.primaryColor = p.base.hex;
-  // @ts-ignore
-  appTheme.darkenedPrimaryColor = p.base.hex;
   appTheme.primaryTextColor = p.text.hex;
   appTheme.secondaryColor = p.surface.hex;
   appTheme.secondaryTextColor = p.subtle.hex;
@@ -27,19 +34,26 @@ export function registerAppTheme(name: string, type: "dark" | "light", themeId: 
   appTheme.buttonActiveColor = p.love.hex;
   appTheme.activeTextColor = p.base.hex;
   appTheme.errorTextColor = p.love.hex;
+  appTheme.successTextColor = p.foam.hex;
   appTheme.dangerColor = p.love.hex;
+  appTheme.dangerTextColor = p.base.hex;
   appTheme.scrollbarColor = p.highlightMed.hex;
 
   appTheme.preferredEditorTheme = themeId;
-  // @ts-ignore
   appTheme.preferredTerminalTheme = themeId;
 
   themes.add(appTheme);
+  if (!registeredAppThemeIds.includes(appTheme.id)) {
+    registeredAppThemeIds.push(appTheme.id);
+  }
+}
 
-  const existingAppTheme = themes.get(appTheme.id);
-  if (existingAppTheme) {
-    existingAppTheme.preferredEditorTheme = themeId;
-    // @ts-ignore
-    existingAppTheme.preferredTerminalTheme = themeId;
+export function unregisterAppThemes() {
+  for (const id of registeredAppThemeIds.splice(0)) {
+    if (typeof themes.remove === "function") {
+      themes.remove(id);
+    } else if (typeof themes.unregister === "function") {
+      themes.unregister(id);
+    }
   }
 }

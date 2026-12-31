@@ -1,5 +1,5 @@
-/* Injecting Rosé Pine into hardcoded Acode components */
-#toast {
+/* Injecting Rosé Pine into hardcoded Acode components when a Rosé Pine app theme is active */
+html.rose-pine-active #toast {
   background-color: var(--secondary-color) !important;
   color: var(--primary-text-color) !important;
   border: 1px solid var(--popup-border-color) !important;

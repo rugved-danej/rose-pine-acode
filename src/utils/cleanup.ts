@@ -5,44 +5,60 @@ const toast = window.acode.require("toast");
 export function revertToDefaults() {
   let reverted = false;
 
-  if (settings && settings.value.appTheme && settings.value.appTheme.startsWith("rosé pine")) {
+  if (
+    settings?.value?.appTheme &&
+    settings.value.appTheme.toLowerCase().startsWith("rosé pine")
+  ) {
     settings.update({ appTheme: "dark" }, false, false);
-    
+
     const darkTheme = themes.get("dark");
     if (darkTheme) {
       document.body.setAttribute("theme-type", darkTheme.type);
+      document.documentElement.style.backgroundColor = darkTheme.primaryColor;
+      localStorage.__primary_color = darkTheme.primaryColor;
+
       const $style = document.head.querySelector("style#app-theme");
-      if ($style) $style.textContent = darkTheme.css;
-      // @ts-ignore
+      if ($style) {
+        $style.textContent = darkTheme.css;
+      }
+
       if (window.system && window.system.setUiTheme) {
-        // @ts-ignore
-        window.system.setUiTheme(darkTheme.primaryColor, darkTheme.toJSON("hex"));
+        const hexTheme = darkTheme.toJSON("hex");
+        const primaryHex = hexTheme.primaryColor || darkTheme.primaryColor;
+        window.system.setUiTheme(
+          primaryHex,
+          hexTheme,
+          () => {},
+          () => {},
+        );
       }
     }
     reverted = true;
   }
-  
-  if (settings && settings.value.editorTheme && settings.value.editorTheme.startsWith("rosePine")) {
+
+  if (
+    settings?.value?.editorTheme &&
+    settings.value.editorTheme.toLowerCase().startsWith("rosepine")
+  ) {
     settings.update({ editorTheme: "one_dark" }, false, false);
-    // @ts-ignore
     if (window.editorManager && window.editorManager.editor) {
-      // @ts-ignore
       window.editorManager.editor.setTheme("one_dark");
     }
     reverted = true;
   }
-  
-  // @ts-ignore
-  if (settings && settings.value.terminalSettings && settings.value.terminalSettings.theme && settings.value.terminalSettings.theme.startsWith("rosePine")) {
-    // @ts-ignore
+
+  const termTheme = settings?.value?.terminalSettings?.theme;
+  if (termTheme && termTheme.toLowerCase().startsWith("rosepine")) {
     const termSettings = settings.value.terminalSettings;
-    termSettings.theme = "dark";
-    // @ts-ignore
-    settings.update({ terminalSettings: termSettings } as any, false, false);
+    settings.update(
+      { terminalSettings: { ...termSettings, theme: "dark" } },
+      false,
+      false,
+    );
     reverted = true;
   }
 
-  if (reverted) {
-    if (toast) toast("Rosé Pine uninstalled. Switched back to defaults.", 3000);
+  if (reverted && toast) {
+    toast("Rosé Pine uninstalled. Switched back to defaults.", 3000);
   }
 }
